@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 
 class SignUpPage:
     URL = "https://hotel.testplanisphere.dev/ja/signup.html"
@@ -19,61 +19,61 @@ class SignUpPage:
         self.notification_checkbox = page.get_by_role("checkbox", name="お知らせを受け取る")
         self.signup_button = page.get_by_role("button", name="登録")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
 
     # メールアドレス欄入力
-    def fill_email(self, email) -> None:
-        self.email_input.fill(email)
+    async def fill_email(self, email) -> None:
+        await self.email_input.fill(email)
 
     # パスワード欄入力
-    def fill_password(self, password) -> None:
-        self.password_input.fill(password)
+    async def fill_password(self, password) -> None:
+        await self.password_input.fill(password)
     
     # パスワード確認欄入力
-    def fill_password_confirm(self, password_confirm) -> None:
-        self.password_confirm_input.fill(password_confirm)
+    async def fill_password_confirm(self, password_confirm) -> None:
+        await self.password_confirm_input.fill(password_confirm)
 
     # 氏名欄入力
-    def fill_name(self, name) -> None:
-        self.name_input.fill(name)
+    async def fill_name(self, name) -> None:
+        await self.name_input.fill(name)
     
     # 会員ランクのラジオボックスを選択
-    def  select_rank(self, rank) -> None:
+    async def select_rank(self, rank) -> None:
         if rank == "プレミアム会員":
-            if not self.premium_rank_radiobox.is_checked() == True:
-                self.premium_rank_radiobox.check()
+            if not await self.premium_rank_radiobox.is_checked() == True:
+                await self.premium_rank_radiobox.check()
         elif rank == "一般会員":
-            if not self.normal_rank_radiobox.is_checked() == True:
-                self.normal_rank_radiobox.check()
+            if not await self.normal_rank_radiobox.is_checked() == True:
+                await self.normal_rank_radiobox.check()
 
     # 住所欄入力
-    def fill_address(self, address) -> None:
-        self.address_input.fill(address)
+    async def fill_address(self, address) -> None:
+        await self.address_input.fill(address)
     
     # 電話番号欄入力
-    def fill_phone(self, phone) -> None:
-        self.phone_input.fill(phone)
+    async def fill_phone(self, phone) -> None:
+        await self.phone_input.fill(phone)
 
     # 性別欄選択
-    def select_gender(self, gender) -> None:
-        self.gender_combobox.select_option(gender)
+    async def select_gender(self, gender) -> None:
+        await self.gender_combobox.select_option(gender)
 
     # 誕生日入力
-    def fill_birthday(self, birth_day) -> None:
+    async def fill_birthday(self, birth_day) -> None:
         # 誕生日入力
-        self.birthday_input.fill(birth_day)
+        await self.birthday_input.fill(birth_day)
 
     # 引数の値によってお知らせを受け取るかどうかチェックする
-    def check_notification(self, check_flag) -> None:
+    async def check_notification(self, check_flag) -> None:
         if check_flag == "受け取る":
-            if not self.notification_checkbox.is_checked() == True:
-                self.notification_checkbox.check()
+            if not await self.notification_checkbox.is_checked() == True:
+                await self.notification_checkbox.check()
         elif check_flag == "受け取らない":
-            if not self.notification_checkbox.is_checked() == False:
-                self.notification_checkbox.check()
+            if not await self.notification_checkbox.is_checked() == False:
+                await self.notification_checkbox.check()
 
     # 登録ボタンを押下
-    def click_signup(self) -> None:
-        self.signup_button.click()
+    async def click_signup(self) -> None:
+        await self.signup_button.click()
 

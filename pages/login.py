@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 
 class LoginPage:
     URL = "https://hotel.testplanisphere.dev/ja/login.html"
@@ -10,11 +10,11 @@ class LoginPage:
         self.login_heading = page.get_by_role("heading", name="ログイン")
         self.login_submit = page.locator("id=login-button")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
     
 
-    def submit_login(self, email: str, password:str) -> None:
-        self.email_input.fill(email)
-        self.password_input.fill(password)
-        self.login_submit.click()
+    async def submit_login(self, email: str, password:str) -> None:
+        await self.email_input.fill(email)
+        await self.password_input.fill(password)
+        await self.login_submit.click()

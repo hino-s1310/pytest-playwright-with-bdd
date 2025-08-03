@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 import datetime
 
 class ReservePage:
@@ -17,47 +17,47 @@ class ReservePage:
         self.total_bill = page.locator("id=total-bill")
         self.confirm_reserve_button = page.get_by_role("button", name="予約内容を確認する")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
 
     # URLにプランIDを付与
     def set_reserveurl(self, id:str) -> None:
         self.URL = self.URL + "?plan-id=" + id
 
     # 宿泊日に今日の日付を入力する
-    def click_tomorrow(self) -> None:
-        self.date_input.click()
+    async def click_tomorrow(self) -> None:
+        await self.date_input.click()
         #カレンダーで翌日を選択
-        self.page.locator("td.ui-datepicker-current-day").click()
+        await self.page.locator("td.ui-datepicker-current-day").click()
 
 
     # 宿泊数の入力
-    def fill_term(self, term) -> None:
-        self.term_input.fill(term)
+    async def fill_term(self, term) -> None:
+        await self.term_input.fill(term)
     
     # 人数の入力
-    def fill_head_count(self, head_count) -> None:
-        self.head_count_input.fill(head_count)
+    async def fill_head_count(self, head_count) -> None:
+        await self.head_count_input.fill(head_count)
 
     # 引数の値によって朝食バイキングチェックボックスの押下を制御する
-    def controll_mvc_checkbox(self, add_flag1: bool) -> None:
-        if not self.morning_viking_checkbox.is_checked() == add_flag1:
-            self.morning_viking_checkbox.check()
+    async def controll_mvc_checkbox(self, add_flag1: bool) -> None:
+        if not await self.morning_viking_checkbox.is_checked() == add_flag1:
+            await self.morning_viking_checkbox.check()
 
     # 引数の値によって昼からチェックインチェックボックスの押下を制御する
-    def controll_ncc_checkbox(self, add_flag2: bool) -> None:
-        if not self.noon_checkin_checkbox.is_checked() == add_flag2:
-            self.noon_checkin_checkbox.check()    
+    async def controll_ncc_checkbox(self, add_flag2: bool) -> None:
+        if not await self.noon_checkin_checkbox.is_checked() == add_flag2:
+            await self.noon_checkin_checkbox.check()    
 
     # 引数の値によってお得な観光プランチェックボックスの押下を制御する
-    def controll_rsc_checkbox(self, add_flag3: bool) -> None:
-        if not self.reasonable_sightseeing_checkbox.is_checked() == add_flag3:
-            self.reasonable_sightseeing_checkbox.check()
+    async def controll_rsc_checkbox(self, add_flag3: bool) -> None:
+        if not await self.reasonable_sightseeing_checkbox.is_checked() == add_flag3:
+            await self.reasonable_sightseeing_checkbox.check()
 
     # 確認のご連絡欄を選択する
-    def select_contact(self, confirm_contact) -> None:
-        self.contact_combobox.select_option(confirm_contact)
+    async def select_contact(self, confirm_contact) -> None:
+        await self.contact_combobox.select_option(confirm_contact)
 
     # 予約内容を確認するボタンを押下する
-    def click_confirm_reserve_button(self) -> None:
-        self.confirm_reserve_button.click()
+    async def click_confirm_reserve_button(self) -> None:
+        await self.confirm_reserve_button.click()

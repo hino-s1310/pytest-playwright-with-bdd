@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 
 class IconPage:
     URL = "https://hotel.testplanisphere.dev/ja/icon.html"
@@ -11,18 +11,18 @@ class IconPage:
         self.color_input = page.locator("id=color")
         self.confirm_button = page.get_by_role("button", name="確定")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
     
-    def upload_img(self, img_path) -> None:
-        self.upload_input.set_input_files(img_path)
+    async def upload_img(self, img_path) -> None:
+        await self.upload_input.set_input_files(img_path)
 
-    def set_scaling(self, scale_value) -> None:
-        self.scaling_input.fill(scale_value)
+    async def set_scaling(self, scale_value) -> None:
+        await self.scaling_input.fill(scale_value)
 
-    def fill_color(self, color_value) -> None:
-        self.color_input.fill(color_value)
+    async def fill_color(self, color_value) -> None:
+        await self.color_input.fill(color_value)
 
-    def click_confirm(self) -> None:
-        self.confirm_button.click()
+    async def click_confirm(self) -> None:
+        await self.confirm_button.click()
     

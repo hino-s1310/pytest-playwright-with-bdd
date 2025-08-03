@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 import datetime
 
 class ConfirmPage:
@@ -20,14 +20,14 @@ class ConfirmPage:
         self.modal_body_text = page.locator(".modal-body > p")
         self.modal_close_button = page.locator(".modal-footer > button")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
     
-    def click_confirm(self) -> None:
-        self.confirm_button.click()
+    async def click_confirm(self) -> None:
+        await self.confirm_button.click()
         self.page.on("dialog", lambda dialog: dialog.accept())
 
-    def calc_term(self, stay_num) -> str:
+    async def calc_term(self, stay_num) -> str:
         term_from = datetime.datetime.now()
         # 翌日を計算
         term_from = term_from + datetime.timedelta(days= 1)

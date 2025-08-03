@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 from components.header import Header
 
 class MyPage:
@@ -21,20 +21,20 @@ class MyPage:
         self.reserve_link = header.reserve_link
         self.icon = page.get_by_role("img")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
     
-    def click_reserve(self) -> None:
-        self.reserve_link.click()
+    async def click_reserve(self) -> None:
+        await self.reserve_link.click()
 
-    def click_logout(self) -> None:
-        self.logout_button.click()
+    async def click_logout(self) -> None:
+        await self.logout_button.click()
 
-    def click_set_icon(self) -> None:
-        self.set_icon_button.click()
+    async def click_set_icon(self) -> None:
+        await self.set_icon_button.click()
 
-    def withdraw_member(self) -> None:
-        self.withdraw_button.click()
+    async def withdraw_member(self) -> None:
+        await self.withdraw_button.click()
         self.page.on("dialog", lambda dialog: dialog.accept())
         self.page.on("dialog", lambda dialog: dialog.accept())
 

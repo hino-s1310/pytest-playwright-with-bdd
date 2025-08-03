@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 from components.header import Header
 
 class PlansPage:
@@ -10,11 +10,11 @@ class PlansPage:
         self.logout_button = header.logout_button
 #        self.reserve_this_plan = page.get_by_role("link", name="このプランで予約")
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
 
-    def click_logout(self) -> None:
-        self.logout_button.click()
+    async def click_logout(self) -> None:
+        await self.logout_button.click()
 
-    def click_this_reserve(self, plan_name) -> None:
-        self.page.get_by_role("link", name="このプランで予約").first.click()
+    async def click_this_reserve(self, plan_name) -> None:
+        await self.page.get_by_role("link", name="このプランで予約").first.click()

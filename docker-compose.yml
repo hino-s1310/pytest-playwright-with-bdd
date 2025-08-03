@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  test-automation:
+    build: .
+    container_name: pytest-playwright-test
+    volumes:
+      # テスト結果とスクリーンショットを保存
+      - ./test-results:/app/test-results
+      # テストレポートを保存
+      - ./reports:/app/reports
+      # テストコードの変更を反映
+      - .:/app
+    environment:
+      # ヘッドレスモードで実行
+      - PLAYWRIGHT_HEADLESS=true
+      # テスト結果の出力ディレクトリ
+      - PYTEST_ADDOPTS=--html=reports/report.html --self-contained-html
+    command: >
+      sh -c "
+        mkdir -p test-results reports &&
+        pytest -v --html=reports/report.html --self-contained-html
+      "
+    # テスト終了後にコンテナを削除
+    restart: "no" 

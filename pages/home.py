@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 from components.header import Header
 
 
@@ -10,11 +10,11 @@ class HomePage:
         self.login_button = header.login_button
         self.signup_link = header.signup_link
 
-    def load(self) -> None:
-        self.page.goto(self.URL)
+    async def load(self) -> None:
+        await self.page.goto(self.URL)
     
-    def click_login(self) -> None:
-        self.login_button.click()
+    async def click_login(self) -> None:
+        await self.login_button.click()
 
-    def click_signup(self) -> None:
-        self.signup_link.click()
+    async def click_signup(self) -> None:
+        await self.signup_link.click()
