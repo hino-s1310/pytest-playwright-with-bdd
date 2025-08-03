@@ -1,7 +1,7 @@
 # Test Automation Framework with Playwright and pytest-bdd
 
 pytest-palywrightとpytest-bddを使ってE2E自動テストを実装するプロジェクト
-Streamlitで実行データを可視化します。
+HOTEL PLANISPHERE（テスト練習サイト）の自動テストを実装しています。
 
 ## 特徴
 
@@ -23,7 +23,6 @@ develop                 # 開発環境用（保護ブランチ）
 feature/機能名          # 新機能開発
 bugfix/バグ修正名       # バグ修正
 hotfix/緊急修正名       # 緊急修正
-release/バージョン名    # リリース準備
 ```
 
 #### ブランチ作成ルール
@@ -194,28 +193,20 @@ pytest -v
    - プッシュ/プルリクエスト時に実行
    - 毎日午前2時にスケジュール実行
    - Python環境とDocker環境の両方でテスト実行
-
-2. **Release Test** (`.github/workflows/release.yml`)
-   - リリース作成時に実行
-   - リリース品質の保証
-
-3. **Security Check** (`.github/workflows/security.yml`)
-   - セキュリティスキャン実行
-   - 依存関係の脆弱性チェック
+   - 現在はスキップ設定中（手動実行可能）
 
 ### 実行トリガー
 
 - **Push**: main/developブランチへのプッシュ
 - **Pull Request**: main/developブランチへのPR
-- **Schedule**: 定期実行（毎日/毎週）
-- **Release**: リリース作成時
+- **Schedule**: 定期実行（毎日）
+- **Manual**: 手動実行（workflow_dispatch）
 
 ### アーティファクト
 
 テスト実行後、以下のアーティファクトが生成されます：
 
 - **テスト結果**: HTMLレポート、スクリーンショット
-- **セキュリティレポート**: Bandit、Safetyレポート
 - **Dockerテスト結果**: コンテナ環境でのテスト結果
 
 ## テスト結果
@@ -251,15 +242,13 @@ pytest -v
 
 ### 自動化されたプロセス
 
-1. **コードプッシュ** → 自動テスト実行
-2. **プルリクエスト** → 品質チェック + セキュリティスキャン
-3. **リリース作成** → 完全テストスイート実行
-4. **定期実行** → 回帰テスト + セキュリティ監視
+1. **コードプッシュ** → 自動テスト実行（スキップ設定中）
+2. **プルリクエスト** → 品質チェック
+3. **定期実行** → 回帰テスト
 
 ### 品質保証
 
 - ✅ 自動テスト実行
-- ✅ セキュリティスキャン
 - ✅ 依存関係チェック
 - ✅ テストレポート生成
 - ✅ アーティファクト保存
@@ -307,26 +296,6 @@ git commit -m "fix(test): fix login selector for new UI"
 
 # 5. プッシュ・PR作成
 git push origin bugfix/fix-selector-issue
-```
-
-### 3. リリース準備
-
-```bash
-# 1. developブランチからreleaseブランチを作成
-git checkout develop
-git checkout -b release/v1.2.0
-
-# 2. 最終テスト実行
-pytest -v
-
-# 3. バージョン更新
-# ... バージョン番号更新 ...
-
-# 4. コミット
-git commit -m "chore(release): prepare v1.2.0 release"
-
-# 5. プッシュ・PR作成
-git push origin release/v1.2.0
 ```
 
 ## 品質管理

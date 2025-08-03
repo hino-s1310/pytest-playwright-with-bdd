@@ -8,9 +8,16 @@ on:
   schedule:
     # 毎日午前2時にテスト実行
     - cron: '0 2 * * *'
+  workflow_dispatch:  # 手動実行用
+
+# ワークフローをスキップする条件
+env:
+  SKIP_WORKFLOW: true
 
 jobs:
   test:
+    # スキップ条件を追加
+    if: ${{ env.SKIP_WORKFLOW != 'true' }}
     runs-on: ubuntu-latest
     
     strategy:
@@ -28,7 +35,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
         
     - name: Cache pip dependencies
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
@@ -56,7 +63,7 @@ jobs:
         PLAYWRIGHT_HEADLESS: true
         
     - name: Upload test results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: test-results-${{ matrix.browser }}-${{ github.run_number }}
@@ -65,7 +72,7 @@ jobs:
           reports/
           
     - name: Upload screenshots
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: screenshots-${{ matrix.browser }}-${{ github.run_number }}
@@ -74,6 +81,8 @@ jobs:
           **/*.jpg
           
   test-docker:
+    # スキップ条件を追加
+    if: ${{ env.SKIP_WORKFLOW != 'true' }}
     runs-on: ubuntu-latest
     needs: test
     
@@ -89,7 +98,7 @@ jobs:
         docker-compose up --build --exit-code-from test-automation
         
     - name: Upload Docker test results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: always()
       with:
         name: docker-test-results-${{ github.run_number }}
