@@ -1,6 +1,6 @@
 # Test Automation Framework with Playwright and pytest-bdd
 
-pytest-palywrightとpytest-bddを使ってE2E自動テストを実装するプロジェクト
+pytest-playwrightとpytest-bddを使ってE2E自動テストを実装するプロジェクト
 HOTEL PLANISPHERE（テスト練習サイト）の自動テストを実装しています。
 
 ## 特徴
